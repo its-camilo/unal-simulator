@@ -60,7 +60,7 @@ export function createTouch(api) {
     knob.style.transform = `translate3d(${kx}px, ${ky}px, 0)`;
   };
   const sprint = (v) => { if (v !== stick.sprint) { stick.sprint = v; input.setHeld('stickSprint', v); stickEl.classList.toggle('run', v); } };
-  const endStick = () => { if (stick.id < 0) return; stick.id = -1; sprint(false); input.setStick(0, 0); stickEl.classList.remove('on'); };
+  const endStick = () => { if (stick.id < 0) return; stick.id = -1; sprint(false); input.setStick(0, 0); input.brake(); stickEl.classList.remove('on'); };
   const dropAll = () => { endStick(); P.clear(); pinch = 0; for (const k in held) release(k); input.setStick(0, 0); };
   const dist2 = () => { const it = P.values(); const a = it.next().value, b = it.next().value; return Math.hypot(a.x - b.x, a.y - b.y); };
 

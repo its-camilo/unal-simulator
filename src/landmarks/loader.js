@@ -18,6 +18,7 @@ import { GLTFLoader } from '../../vendor/GLTFLoader.js';
 import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
 import { U, COMMON, SHADOW_VERT, SHADOW_FRAG, OUTPUT } from '../glsl.js';
 import { registerLandmark } from './registry.js';
+import { DETAIL_UNIFORMS } from '../building-detail.js';
 
 export const GLB_TIMEOUT_MS = 10000;
 
@@ -33,6 +34,9 @@ export const MATERIAL_ROLES = {
 // Nombre desconocido: muro blanco (DESIGN.md §2: blanco por defecto).
 const FALLBACK = 'wall_white';
 const FALLBACK_COLOR = new THREE.Color(0xf2f0ea);
+// Materiales que cuentan como muro para el color sólido del edificio (el de mayor área entre ellos).
+// Si no hay ninguno, el color sólido es el blanco por defecto.
+const WALL_MATERIALS = ['wall', 'wall_white', 'brick'];
 
 // Resultado por landmark (también en unal.stats.glb vía world.js).
 export const GLB_STATS = [];
@@ -41,11 +45,12 @@ export const GLB_STATS = [];
 const vert = SHADOW_VERT + /* glsl */`
 attribute vec3 aColor;
 attribute float aRole;
-varying vec3 vWorld; varying vec3 vN; varying vec3 vColor; varying float vRole; varying float vH;
+attribute vec3 aSolid;
+varying vec3 vWorld; varying vec3 vN; varying vec3 vColor; varying float vRole; varying float vH; varying vec3 vSolid;
 void main() {
   vec4 w = modelMatrix * vec4(position, 1.0);
   vec3 n = normalize(mat3(modelMatrix) * normal);
-  vWorld = w.xyz; vN = n; vColor = aColor; vRole = aRole;
+  vWorld = w.xyz; vN = n; vColor = aColor; vRole = aRole; vSolid = aSolid;
   vH = position.y; // altura sobre la plataforma (suelo del GLB en y = 0)
   vShadow = shadowCoord(w.xyz, n);
   gl_Position = projectionMatrix * viewMatrix * w;
@@ -53,22 +58,29 @@ void main() {
 
 const frag = COMMON + SHADOW_FRAG + /* glsl */`
 uniform vec3 uWindowGlow;
-varying vec3 vWorld; varying vec3 vN; varying vec3 vColor; varying float vRole; varying float vH;
+uniform float uBldDetail; // 0 = color sólido, 1 = con detalle (building-detail.js)
+varying vec3 vWorld; varying vec3 vN; varying vec3 vColor; varying float vRole; varying float vH; varying vec3 vSolid;
 void main() {
   vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
-  // Gradiente vertical pintado (base un poco más oscura) y ruido sutil por celda de 2 m.
-  vec3 alb = vColor * mix(0.88, 1.04, clamp(vH / 12.0, 0.0, 1.0));
-  alb *= 0.96 + 0.07 * cellNoise(ivec2(floor(vWorld.xz / 2.0)));
   vec3 emis = vec3(0.0);
-  if (vRole > 0.5 && vRole < 1.5) {
-    // Vidrio: color propio, algo más claro arriba, con un toque del horizonte reflejado.
-    vec3 v = normalize(vWorld - uCamPos);
-    alb = vColor * (0.85 + 0.3 * clamp(n.y + 0.5, 0.0, 1.0)) + horizonColor(reflect(v, n)) * 0.07;
-    // De noche: la mitad de los paños (celdas de 3 m x 3,5 m) encendidos.
-    float r = cellNoise(ivec2(floor((vWorld.x + vWorld.z) / 3.0), floor(vH / 3.5) * 7.0));
-    emis = uWindowGlow * (0.45 + 0.4 * r) * step(r, 0.5) * uNight;
-  } else if (vRole > 1.5) {
-    emis = vColor * 0.5 * uNight;
+  vec3 alb;
+  if (uBldDetail < 0.5) {
+    // Color sólido: un color plano por edificio (el de su muro principal), sin vidrio ni letrero.
+    alb = vSolid;
+  } else {
+    // Gradiente vertical pintado (base un poco más oscura) y ruido sutil por celda de 2 m.
+    alb = vColor * mix(0.88, 1.04, clamp(vH / 12.0, 0.0, 1.0));
+    alb *= 0.96 + 0.07 * cellNoise(ivec2(floor(vWorld.xz / 2.0)));
+    if (vRole > 0.5 && vRole < 1.5) {
+      // Vidrio: color propio, algo más claro arriba, con un toque del horizonte reflejado.
+      vec3 v = normalize(vWorld - uCamPos);
+      alb = vColor * (0.85 + 0.3 * clamp(n.y + 0.5, 0.0, 1.0)) + horizonColor(reflect(v, n)) * 0.07;
+      // De noche: la mitad de los paños (celdas de 3 m x 3,5 m) encendidos.
+      float r = cellNoise(ivec2(floor((vWorld.x + vWorld.z) / 3.0), floor(vH / 3.5) * 7.0));
+      emis = uWindowGlow * (0.45 + 0.4 * r) * step(r, 0.5) * uNight;
+    } else if (vRole > 1.5) {
+      emis = vColor * 0.5 * uNight;
+    }
   }
   float sh = shadowAt(0.0012);
   vec3 col = twoTone(alb, n, sh);
@@ -81,7 +93,7 @@ let MATS = null;
 export function landmarkMaterials() {
   if (!MATS) {
     const mk = (side, name) => {
-      const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: vert, fragmentShader: frag, side });
+      const m = new THREE.ShaderMaterial({ uniforms: { ...U, ...DETAIL_UNIFORMS }, vertexShader: vert, fragmentShader: frag, side });
       m.name = name;
       return m;
     };
@@ -91,6 +103,18 @@ export function landmarkMaterials() {
 }
 
 // ---------------------------------------------------------------- horneado de un GLB
+// Área total de los triángulos (no indexados, en coordenadas del GLB ya transformadas).
+function triArea(g) {
+  const p = g.attributes.position.array;
+  let a = 0;
+  for (let i = 0; i + 8 < p.length; i += 9) {
+    const ux = p[i + 3] - p[i], uy = p[i + 4] - p[i + 1], uz = p[i + 5] - p[i + 2];
+    const vx = p[i + 6] - p[i], vy = p[i + 7] - p[i + 1], vz = p[i + 8] - p[i + 2];
+    a += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+  }
+  return a;
+}
+
 const baseName = (n) => String(n || '').replace(/\.\d{3}$/, ''); // Blender: "wall.001" -> "wall"
 
 // Triángulos [start, start+count) de `src` en coordenadas del GLB (matrixWorld), sin índice,
@@ -136,6 +160,7 @@ function bake(gltf, entry) {
   const parts = { front: [], double: [] };
   const stat = { drawCallsBefore: 0, meshesBefore: 0, materials: [], unknown: [] };
   const seen = new Set();
+  const wallByName = {}; // muro: nombre -> { area, color } (para el color sólido)
   root.traverse((o) => {
     if (!o.isMesh || !o.geometry) return;
     stat.meshesBefore++;
@@ -147,6 +172,7 @@ function bake(gltf, entry) {
       const m = mats[gr.materialIndex] || mats[0];
       let name = baseName(m && m.name);
       let color = m && m.color ? m.color : FALLBACK_COLOR; // GLTFLoader: color lineal = el de los shaders
+      const wallLike = WALL_MATERIALS.includes(name);
       if (!(name in MATERIAL_ROLES)) {
         if (!stat.unknown.includes(name)) {
           stat.unknown.push(name);
@@ -156,6 +182,10 @@ function bake(gltf, entry) {
       }
       if (!seen.has(name)) { seen.add(name); stat.materials.push(name); }
       const g = extract(o.geometry, gr.start, gr.count, o.matrixWorld, color, MATERIAL_ROLES[name]);
+      if (g && wallLike) {
+        const w = wallByName[name] || (wallByName[name] = { name, area: 0, color: new THREE.Color().copy(color) });
+        w.area += triArea(g);
+      }
       if (g) (dbl.has(name) ? parts.double : parts.front).push(g);
     }
   });
@@ -165,6 +195,19 @@ function bake(gltf, entry) {
     for (const m of [].concat(o.material || [])) m.dispose();
   });
 
+  // Color sólido: el color del muro de mayor área; sin muro, blanco por defecto.
+  let wall = null;
+  for (const k in wallByName) if (!wall || wallByName[k].area > wall.area) wall = wallByName[k];
+  const solid = wall ? wall.color : FALLBACK_COLOR;
+  stat.solid = '#' + solid.getHexString();
+  stat.solidFrom = wall ? wall.name : 'sin muro: blanco por defecto';
+  for (const side of ['front', 'double']) {
+    for (const g of parts[side]) {
+      const n = g.attributes.position.count, A = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { A[i * 3] = solid.r; A[i * 3 + 1] = solid.g; A[i * 3 + 2] = solid.b; }
+      g.setAttribute('aSolid', new THREE.BufferAttribute(A, 3));
+    }
+  }
   const group = new THREE.Group();
   group.name = `landmark ${entry.code} ${entry.slug} (glb)`;
   const M = landmarkMaterials();

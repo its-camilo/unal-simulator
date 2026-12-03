@@ -300,6 +300,66 @@ export function placeTrees(world, classGrid, { density = 1 } = {}) {
       }
     }
   }
+  // 3) Bordes de las plazas peatonales cerradas (ladrillo): árboles fuera del contorno, nunca dentro.
+  //    Muestras cada ~3,5 m sobre el anillo, desplazadas 3–6 m hacia fuera. Va al final: no altera las pasadas
+  //    anteriores (mismo generador, mismo orden de llamadas hasta aquí).
+  for (const rd of world.roads) {
+    if (rd.hw !== 'pedestrian') continue;
+    const P = rd.pts;
+    if (!(P.length > 3 && P[0][0] === P[P.length - 1][0] && P[0][1] === P[P.length - 1][1])) continue;
+    const ring = P.map(([x, z]) => [x / 10, z / 10]);
+    if (ringArea(ring) < 400) continue;
+    // Sentido del anillo: normal hacia fuera = la que cae fuera del polígono.
+    let sgn = 1;
+    {
+      const [x0, z0] = ring[0], [x1, z1] = ring[1];
+      const tx = x1 - x0, tz = z1 - z0, L = Math.hypot(tx, tz) || 1;
+      const nx = tz / L, nz = -tx / L;
+      if (inRing(x0 + nx * 0.5 + tx * 0.5 / L, z0 + nz * 0.5 + tz * 0.5 / L, ring)) sgn = -1;
+    }
+    let acc = 0;
+    for (let i = 0; i + 1 < ring.length; i++) {
+      const [x0, z0] = ring[i], [x1, z1] = ring[i + 1];
+      const L = Math.hypot(x1 - x0, z1 - z0);
+      if (L < 1e-3) continue;
+      const tx = (x1 - x0) / L, tz = (z1 - z0) / L;
+      const nx = tz * sgn, nz = -tx * sgn;
+      let s = acc;
+      while (s < L) {
+        if (r() < 0.6) {
+          const off = 3 + r() * 3;
+          const x = x0 + tx * s + nx * off, z = z0 + tz * s + nz * off;
+          if (!inRing(x, z, ring)) add(x, z, r() < 0.7 ? 'broadleaf' : 'conifer', true);
+        }
+        s += 3.5;
+      }
+      acc = s - L;
+    }
+  }
+  // 4) Bosquecillos en las franjas de pasto sin mapear (BASE) lejos de edificios, vías y ladrillo: cuadrícula
+  //    de 45 m con jitter; en el 15 % de los nodos que cumplen, grupo de 4–7 árboles (dispersión 4–6 m).
+  //    Va al final: no altera las pasadas anteriores.
+  {
+    const STEP = 45;
+    const clear = (x, z) => {
+      for (const [dx, dz] of [[10, 0], [-10, 0], [0, 10], [0, -10], [7, 7], [-7, -7], [7, -7], [-7, 7]]) {
+        const c = classGrid.at(x + dx, z + dz);
+        if (c === CLASS.BUILDING || c === CLASS.ROAD || c === CLASS.PATH || c === CLASS.PLAZA || c === CLASS.PITCH) return false;
+      }
+      return true;
+    };
+    for (let gx = BOUNDS.minX; gx < BOUNDS.maxX; gx += STEP) for (let gz = BOUNDS.minZ; gz < BOUNDS.maxZ; gz += STEP) {
+      const x = gx + r() * STEP, z = gz + r() * STEP;
+      if (r() > 0.15) continue;
+      if (classGrid.at(x, z) !== CLASS.BASE || !clear(x, z)) continue;
+      const n = 4 + Math.floor(r() * 4);
+      const kind = r() < 0.6 ? 'broadleaf' : 'conifer';
+      for (let i = 0; i < n; i++) {
+        const tx = x + gauss() * 5, tz = z + gauss() * 5;
+        if (classGrid.at(tx, tz) === CLASS.BASE && clear(tx, tz)) add(tx, tz, r() < 0.8 ? kind : pickKind(r));
+      }
+    }
+  }
   return out;
 }
 

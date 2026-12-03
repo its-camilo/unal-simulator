@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { U, COMMON, SHADOW_FRAG, SHADOW_VERT, OUTPUT } from './glsl.js';
 import { BOUNDS, CHUNK_SIZE, hashStr } from './config.js';
 import { styleFor, windowKind, groundKind } from './styles.js';
+import { DETAIL_UNIFORMS } from './building-detail.js';
 
 const SINK = 0.8; // los muros arrancan bajo la plataforma para no dejar rendijas con el terreno
 
@@ -52,7 +53,7 @@ function dedupe(r) {
 class GeoWriter {
   constructor() {
     this.pos = []; this.nor = []; this.u = []; this.floor = []; this.seg = [];
-    this.col = []; this.trim = []; this.glass = []; this.win = []; this.misc = []; this.idx = [];
+    this.col = []; this.solid = []; this.trim = []; this.glass = []; this.win = []; this.misc = []; this.idx = [];
     this.n = 0;
   }
   // Un vértice con el estado de superficie actual (this.S).
@@ -60,7 +61,8 @@ class GeoWriter {
     const S = this.S;
     this.pos.push(x, y, z); this.nor.push(nx, ny, nz); this.u.push(u); this.floor.push(fl);
     this.seg.push(S.segU, S.segL);
-    this.col.push(S.col.r, S.col.g, S.col.b); this.trim.push(S.trim.r, S.trim.g, S.trim.b);
+    this.col.push(S.col.r, S.col.g, S.col.b); this.solid.push(S.solid.r, S.solid.g, S.solid.b);
+    this.trim.push(S.trim.r, S.trim.g, S.trim.b);
     this.glass.push(S.glass.r, S.glass.g, S.glass.b);
     this.win.push(S.bay, S.floorH, S.winW, S.winH);
     this.misc.push(S.plinth, S.top, S.kind, S.seed);
@@ -76,6 +78,7 @@ class GeoWriter {
     g.setAttribute('aFloor', F(this.floor, 1));
     g.setAttribute('aSeg', F(this.seg, 2));
     g.setAttribute('aColor', F(this.col, 3));
+    g.setAttribute('aSolid', F(this.solid, 3)); // color sólido del edificio (su muro)
     g.setAttribute('aTrim', F(this.trim, 3));
     g.setAttribute('aGlass', F(this.glass, 3));
     g.setAttribute('aWin', F(this.win, 4));
@@ -285,7 +288,7 @@ function emitBuilding(W, b, rings, style) {
   const floors = s.floors > 0 ? s.floors : Math.max(1, Math.round(H / s.floorH));
   const floorH = H / floors;
   W.S = {
-    segU: 0, segL: 0, col: wall, trim, glass,
+    segU: 0, segL: 0, col: wall, solid: wall, trim, glass,
     bay: s.bay, floorH, winW: s.winW, winH: s.winH,
     plinth: s.plinth, top: H, kind: windowKind(s) + 8 * groundKind(s), seed,
   };
@@ -329,6 +332,8 @@ attribute vec3 aTrim;
 attribute vec3 aGlass;
 attribute vec4 aWin;
 attribute vec4 aMisc;
+attribute vec3 aSolid;
+varying vec3 vSolid;
 varying vec3 vWorld;
 varying vec3 vN;
 varying float vU;
@@ -343,13 +348,15 @@ void main() {
   vec4 w = modelMatrix * vec4(position, 1.0);
   vWorld = w.xyz; vN = normal;
   vU = aU; vFloor = aFloor; vSeg = aSeg;
-  vColor = aColor; vTrim = aTrim; vGlass = aGlass; vWin = aWin; vMisc = aMisc;
+  vColor = aColor; vSolid = aSolid; vTrim = aTrim; vGlass = aGlass; vWin = aWin; vMisc = aMisc;
   vShadow = shadowCoord(w.xyz, normal);
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 
 const facadeFrag = COMMON + SHADOW_FRAG + /* glsl */`
 uniform vec3 uWindowGlow;
+uniform float uBldDetail; // 0 = color sólido, 1 = con detalle (building-detail.js)
+varying vec3 vSolid;
 varying vec3 vWorld;
 varying vec3 vN;
 varying float vU;
@@ -371,7 +378,10 @@ void main() {
   vec3 alb;
   vec3 emis = vec3(0.0);
   float bias = 0.0012;
-  if (abs(n.y) > 0.5) {
+  if (uBldDetail < 0.5) {
+    // Color sólido: un color plano por edificio (su muro), sin ventanas, molduras ni vidrio.
+    alb = vSolid;
+  } else if (abs(n.y) > 0.5) {
     // Techo o plafón: color plano con paneles grandes de 4 m apenas distintos.
     float pn = cellNoise(ivec2(floor(vWorld.xz / 4.0)));
     alb = vColor * (0.94 + 0.1 * pn);
@@ -455,7 +465,7 @@ void main() {
 
 export function createFacadeMaterial() {
   return new THREE.ShaderMaterial({
-    uniforms: U, vertexShader: facadeVert, fragmentShader: facadeFrag,
+    uniforms: { ...U, ...DETAIL_UNIFORMS }, vertexShader: facadeVert, fragmentShader: facadeFrag,
   });
 }
 

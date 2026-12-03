@@ -13,7 +13,7 @@ import { mergeGeometries } from '../vendor/BufferGeometryUtils.js';
 import { U, COMMON, SHADOW_VERT, SHADOW_FRAG, OUTPUT } from './glsl.js';
 import { BOUNDS } from './config.js';
 import { heightAt } from './terrain.js';
-import { footprintRings } from './buildings.js';
+import { footprintRings, pointInRing } from './buildings.js';
 import { ARCHETYPES } from './styles.js';
 
 // ---------------------------------------------------------------- material de dos tonos (color por vértice)
@@ -71,7 +71,38 @@ export function merge(parts) { const g = mergeGeometries(parts, false); for (con
 // Rejilla uniforme de CELL m sobre BOUNDS. Cada celda lista aristas (para empujar) y edificios (para la
 // altura del techo y la prueba punto-en-polígono). Formato CSR en arreglos tipados.
 const CELL = 8;
+// Perímetro del campus (rev1b): muro invisible sobre world.meta.campusPolygon (dm → m), el mismo polígono
+// de prep_data.py. Bloquea a pie, en bici y volando, a cualquier altura. No entra en segmentFree (la cámara
+// no se encoge por el muro). Normal de cada arista apuntando AL INTERIOR del campus.
+function buildPerimeter(poly) {
+  const edges = [];
+  for (let i = 0; i < poly.length; i++) {
+    const [ax, az] = poly[i], [bx, bz] = poly[(i + 1) % poly.length];
+    const L = Math.hypot(bx - ax, bz - az);
+    let nx = (bz - az) / L, nz = -(bx - ax) / L;
+    const mx = (ax + bx) / 2, mz = (az + bz) / 2;
+    if (!pointInRing(mx + nx, mz + nz, poly)) { nx = -nx; nz = -nz; }
+    edges.push({ ax, az, bx, bz, nx, nz });
+  }
+  return edges;
+}
+
 export function createCollider(world) {
+  const campusPoly = ((world.meta && world.meta.campusPolygon) || []).map(([x, z]) => [x / 10, z / 10]);
+  const perim = campusPoly.length >= 3 ? buildPerimeter(campusPoly) : [];
+  const insideCampus = (x, z) => perim.length === 0 || pointInRing(x, z, campusPoly);
+  // Punto del interior más cercano a un punto de fuera: sobre la arista más cercana, metido d metros.
+  function clampInside(x, z, d = 1) {
+    if (insideCampus(x, z)) return [x, z];
+    let best = null;
+    for (const e of perim) {
+      const ex = e.bx - e.ax, ez = e.bz - e.az, L2 = ex * ex + ez * ez;
+      const t = Math.max(0, Math.min(1, ((x - e.ax) * ex + (z - e.az) * ez) / L2));
+      const cx = e.ax + ex * t, cz = e.az + ez * t, dd = (x - cx) ** 2 + (z - cz) ** 2;
+      if (!best || dd < best.dd) best = { dd, cx, cz, nx: e.nx, nz: e.nz };
+    }
+    return [best.cx + best.nx * d, best.cz + best.nz * d];
+  }
   const nx = Math.ceil((BOUNDS.maxX - BOUNDS.minX) / CELL), nz = Math.ceil((BOUNDS.maxZ - BOUNDS.minZ) / CELL);
   const edges = [];   // x0, z0, x1, z1, nx, nz, top, bIdx
   const blds = [];    // { ring(Float32Array), holes, top, minX, minZ, maxX, maxZ }
@@ -152,9 +183,23 @@ export function createCollider(world) {
   function push(p, r, y) {
     let hit = false;
     for (let it = 0; it < 3; it++) {
-      const c = cellIndex(p.x, p.z);
-      if (c < 0) return hit;
       let moved = false;
+      // Muro del perímetro: siempre activo (cualquier altura). Del lado de dentro, el círculo sale radialmente;
+      // si ya está fuera, sale por la normal interior.
+      for (const e of perim) {
+        const ex = e.bx - e.ax, ez = e.bz - e.az, L2 = ex * ex + ez * ez;
+        let t = ((p.x - e.ax) * ex + (p.z - e.az) * ez) / L2;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const cx = e.ax + ex * t, cz = e.az + ez * t;
+        const dx = p.x - cx, dz = p.z - cz, d2 = dx * dx + dz * dz;
+        if (d2 >= r * r) continue;
+        const side = dx * e.nx + dz * e.nz;
+        if (side < 0 || d2 < 1e-8) { p.x = cx + e.nx * r; p.z = cz + e.nz * r; }
+        else { const d = Math.sqrt(d2); p.x = cx + dx / d * r; p.z = cz + dz / d * r; }
+        hit = moved = true;
+      }
+      const c = cellIndex(p.x, p.z);
+      if (c < 0) { if (moved) continue; return hit; }
       for (let q = eg.start[c]; q < eg.start[c + 1]; q++) {
         const o = eg.items[q] * 8;
         if (E[o + 6] <= y + 0.3) continue; // ya está por encima de este edificio
@@ -197,23 +242,25 @@ export function createCollider(world) {
     }
     return best;
   }
-  // Punto libre más cercano a (x, z) en espiral (teletransporte, aparición).
+  // Punto libre más cercano a (x, z) en espiral (teletransporte, aparición). Solo dentro del perímetro:
+  // un destino fuera se lleva al interior más cercano.
   function freeSpot(x, z, r = 0.6) {
+    [x, z] = clampInside(x, z, r + 1);
     const p = { x, z };
     for (let ring = 0; ring < 60; ring++) {
       const n = ring === 0 ? 1 : ring * 8;
       for (let k = 0; k < n; k++) {
         const a = (k / n) * Math.PI * 2, d = ring * 2;
         p.x = x + Math.cos(a) * d; p.z = z + Math.sin(a) * d;
-        if (buildingAt(p.x, p.z) >= 0) continue;
+        if (buildingAt(p.x, p.z) >= 0 || !insideCampus(p.x, p.z)) continue;
         const qx = p.x, qz = p.z;
         push(p, r, -Infinity);
-        if (Math.hypot(p.x - qx, p.z - qz) < 0.01) return [p.x, p.z];
+        if (Math.hypot(p.x - qx, p.z - qz) < 0.01 && insideCampus(p.x, p.z)) return [p.x, p.z];
       }
     }
     return [x, z];
   }
-  return { push, groundAt, buildingAt, segmentFree, freeSpot, buildings: blds, edgeCount: nE };
+  return { push, groundAt, buildingAt, segmentFree, freeSpot, insideCampus, clampInside, campusPoly, buildings: blds, edgeCount: nE };
 }
 
 // ---------------------------------------------------------------- avatar
@@ -296,7 +343,8 @@ export function createPlayer({ collider, x = 0, z = 0, heading = 0 } = {}) {
   let bike = null; // bike.js lo engancha con attachBike
 
   function teleport(tx, tz, ty = null) {
-    const [fx, fz] = collider.freeSpot(tx, tz);
+    // Radio 2,5 m: el punto de llegada debe tener espacio libre alrededor (no solo fuera del muro).
+    const [fx, fz] = collider.freeSpot(tx, tz, 2.5);
     s.pos.set(fx, ty == null ? collider.groundAt(fx, fz) : ty, fz);
     s.vel.set(0, 0, 0); s.onGround = ty == null;
     av.root.position.copy(s.pos);
@@ -412,6 +460,7 @@ export function createPlayer({ collider, x = 0, z = 0, heading = 0 } = {}) {
   return {
     state: s, object: av.root, avatar: av, material: mat, update, teleport,
     gesture() { s.gesture = 1.6; },
+    stop() { s.vel.x = 0; s.vel.z = 0; },
     attachBike(b) { bike = b; av.root.add(b.group); },
     setVisible(v) { av.body.visible = v; },
     setLook(look) { setAvatarLook(av, { ...LOOK, ...look }); },

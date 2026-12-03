@@ -52,7 +52,7 @@ export function createInput(canvas, { blocked = () => false, uiOpen = () => fals
   const stick = { x: 0, y: 0 };
   const move = { x: 0, y: 0 };
   const look = { dx: 0, dy: 0, zoom: 1 };
-  let jumpEdge = false, drag = null;
+  let jumpEdge = false, brakeEdge = false, drag = null;
   // Tablas derivadas del mapa de teclas (setKeys las reconstruye; leerlas no asigna nada).
   let keys = { ...DEFAULT_KEYS }, KEY_ACTION = {}, MOVE_KEYS = {}, RUN_KEYS = new Set(), JUMP_KEYS = new Set();
   function setKeys(map) {
@@ -164,11 +164,14 @@ export function createInput(canvas, { blocked = () => false, uiOpen = () => fals
       return move;
     },
     takeJump() { const j = jumpEdge; jumpEdge = false; return j; },
+    // Freno de flanco: al soltar el joystick táctil, el jugador deja de avanzar en ese mismo frame.
+    takeBrake() { const b = brakeEdge; brakeEdge = false; return b; },
     takeLook() { look.dx = 0; look.dy = 0; },
     // Desde touch.js:
     setStick(x, y) { stick.x = x; stick.y = y; },
     setHeld(k, v) { held[k] = v; },
     jump() { jumpEdge = true; },
+    brake() { brakeEdge = true; },
     lookBy(dx, dy) { look.dx += dx; look.dy += dy; },
     zoomBy(k) { look.zoom *= k; },
     release() { clear(); stick.x = stick.y = 0; held.runBtn = held.jumpBtn = held.stickSprint = false; },

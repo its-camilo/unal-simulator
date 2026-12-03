@@ -11,6 +11,7 @@ import { createTrees, createGrass } from './trees.js';
 import { LANDMARKS, replacedKeys } from './landmarks/registry.js';
 import { LANDMARK_GLBS, startGLBClock } from './landmarks/list.js';
 import { markCasters } from './shadows.js';
+import { createExterior } from './exterior.js';
 
 const nextFrame = () => new Promise((r) => (typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => r()) : setTimeout(r, 0)));
 
@@ -97,6 +98,9 @@ export async function buildWorld({ renderer, onProgress = () => {}, quality = {}
     }
   }
   scene.add(landmarks);
+  // Paisaje fuera del muro (estación TransMilenio). Sin colisión ni nombre en el juego.
+  const exterior = createExterior(data);
+  scene.add(exterior.group);
 
   say(0.9, 'Plantando árboles');
   const trees = createTrees(data, classGrid, { detail });

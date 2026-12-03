@@ -87,6 +87,8 @@ vec3 twoTone(vec3 albedo, vec3 n, float shadow) {
   // La sombra nunca pasa de ~60 % de la luminancia iluminada mientras domina el sol.
   float capV = 0.6 * luma(sunC) / max(luma(shade), 1e-4);
   shade *= mix(1.0, min(1.0, capV), 1.0 - uNight);
+  // Relleno nocturno: luz de la ciudad y de la luna sobre las caras en sombra. Cero de día (uNight = 0).
+  shade += albedo * vec3(0.10, 0.11, 0.16) * uNight;
   // Dos caras de una caja difieren un poco al girar respecto al sol.
   sunC *= mix(1.0, mix(0.84, 1.0, clamp(ndl, 0.0, 1.0)), wall);
   return mix(shade, sunC, lit);

@@ -6,9 +6,10 @@
 // Se guarda en localStorage['unal.settings'] (la calidad en 'unal.quality', la maneja quality.js).
 import { LABELS, MODES } from './quality.js';
 import { DEFAULT_KEYS, KEY_NAMES, keyLabel, isBindable, sanitizeKeys } from './input.js';
+import { DEFAULT_BUILDING_DETAIL, setBuildingDetail } from './building-detail.js';
 
 export const SETTINGS_KEY = 'unal.settings';
-export const DEFAULTS = { volume: 80, sensitivity: 100, invertY: false, stick: 100, keys: { ...DEFAULT_KEYS } };
+export const DEFAULTS = { volume: 80, sensitivity: 100, invertY: false, stick: 100, buildingDetail: DEFAULT_BUILDING_DETAIL, keys: { ...DEFAULT_KEYS } };
 
 const clamp = (v, a, b, d) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : d);
 
@@ -21,6 +22,7 @@ export function loadSettings() {
     sensitivity: clamp(r.sensitivity, 30, 250, DEFAULTS.sensitivity),
     invertY: r.invertY === true,
     stick: clamp(r.stick, 75, 140, DEFAULTS.stick),
+    buildingDetail: r.buildingDetail === 'detailed' ? 'detailed' : 'solid', // por defecto: color sólido
     keys: sanitizeKeys(r.keys),
   };
 }
@@ -46,6 +48,8 @@ export function createSettings({ quality, rig, input, touch }) {
         <button class="btn" type="button" data-inv="0">No</button><button class="btn" type="button" data-inv="1">Sí</button></div></div>
       <label class="set-row"><span class="t2">Joystick táctil <em class="t3">· tamaño</em></span>
         <span class="set-range"><input type="range" min="75" max="140" step="5" data-k="stick" aria-label="Tamaño del joystick táctil"><b class="t1" data-v="stick"></b></span></label>
+      <div class="set-row"><span class="t2">Edificios <em class="t3">· color sólido / con detalle</em></span><div class="seg">
+        <button class="btn" type="button" data-bd="solid">Color sólido</button><button class="btn" type="button" data-bd="detailed">Con detalle</button></div></div>
       <div class="set-row"><span class="t2">Hora</span><span class="t1">Real de Bogotá (UTC−5)</span></div>
       <div class="set-keys">
         <div class="set-keys-head"><span class="t2">Teclas</span><button class="btn" type="button" data-a="reset-keys">Restablecer teclas</button></div>
@@ -66,6 +70,7 @@ export function createSettings({ quality, rig, input, touch }) {
     if (r) { r.state.sens = v.sensitivity / 100; r.state.invertY = v.invertY; }
     if (i) i.setKeys(v.keys);
     if (t && t.setStickScale) t.setStickScale(v.stick / 100);
+    setBuildingDetail(v.buildingDetail); // en vivo: GLB y procedurales leen el mismo uniform
   }
   const commit = () => { saveSettings(v); applyAll(); };
 
@@ -83,6 +88,7 @@ export function createSettings({ quality, rig, input, touch }) {
       $(`[data-v=${k}]`).textContent = k === 'volume' ? (v.volume ? `${v.volume}` : 'Silencio') : `${v[k]} %`;
     }
     el.querySelectorAll('[data-inv]').forEach((b) => b.classList.toggle('solid', (b.dataset.inv === '1') === v.invertY));
+    el.querySelectorAll('[data-bd]').forEach((b) => b.classList.toggle('solid', b.dataset.bd === v.buildingDetail));
     el.querySelectorAll('[data-bind]').forEach((b) => {
       const k = b.querySelector('kbd');
       k.textContent = capturing === b.dataset.bind ? 'Pulsa una tecla…' : keyLabel(v.keys[b.dataset.bind]);
@@ -97,6 +103,7 @@ export function createSettings({ quality, rig, input, touch }) {
     $(`[data-k=${k}]`).addEventListener('input', (e) => { v[k] = +e.target.value; paint(); commit(); });
   }
   el.querySelectorAll('[data-inv]').forEach((b) => b.addEventListener('click', () => { v.invertY = b.dataset.inv === '1'; paint(); commit(); }));
+  el.querySelectorAll('[data-bd]').forEach((b) => b.addEventListener('click', () => { v.buildingDetail = b.dataset.bd; paint(); commit(); }));
   $('[data-a=reset-keys]').addEventListener('click', () => { capturing = null; v.keys = { ...DEFAULT_KEYS }; paint(); commit(); });
 
   // Reasignar: clic en la acción y luego la tecla. Esc cancela. Si la tecla ya era de otra acción, se

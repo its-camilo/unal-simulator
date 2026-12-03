@@ -7,7 +7,7 @@
 // Pointer Events con captura; funciona igual con mouse y con dedos.
 import { BOUNDS, BOUNDS_W, BOUNDS_H } from './config.js';
 
-export function createMap(base, { resolve, onTeleport = () => {}, onClose = () => {}, getPlayer, getDots }) {
+export function createMap(base, { resolve, onTeleport = () => {}, onClose = () => {}, getPlayer, getDots, inCampus = () => true }) {
   const el = document.createElement('div'); el.className = 'map-dialog'; el.hidden = true;
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Mapa del campus');
   el.innerHTML = `
@@ -119,7 +119,10 @@ export function createMap(base, { resolve, onTeleport = () => {}, onClose = () =
     if (pts.size === 0 && moved <= 6 && e.type === 'pointerup') {
       const r = cv.getBoundingClientRect();
       const [x, z] = toWorld(e.clientX - r.left, e.clientY - r.top);
-      if (x > BOUNDS.minX && x < BOUNDS.maxX && z > BOUNDS.minZ && z < BOUNDS.maxZ) setMarker(x, z);
+      if (x > BOUNDS.minX && x < BOUNDS.maxX && z > BOUNDS.minZ && z < BOUNDS.maxZ) {
+        if (inCampus(x, z)) setMarker(x, z);
+        else { hint.textContent = 'Fuera del campus no se puede teletransportar'; }
+      }
     }
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);

@@ -18,7 +18,7 @@ Generado por `tools/build_world.py` (determinista). Datos (c) OpenStreetMap cont
 - gates: 8
 - huellas de data/buildings.json: 552 (sin unir a su elemento OSM crudo: 0)
 - huellas descartadas por estar a más de 200 m del polígono del campus (sin código): 201
-- tamaño de data/world.json: 334 KB
+- tamaño de data/world.json: 335 KB
 
 ## Origen y proyección
 

@@ -56,6 +56,7 @@ export function createGame(ctx, { quality } = {}) {
   challenge.setPositionSource(() => [player.state.pos.x, player.state.pos.z]);
   map = createMap(base, {
     resolve: places.resolve,
+    inCampus: (x, z) => collider.insideCampus(x, z),
     getPlayer: () => ({ x: player.state.pos.x, z: player.state.pos.z, heading: player.state.heading }),
     getDots: () => challenge.dots,
     onTeleport: (x, z) => teleport(x, z),
@@ -159,6 +160,7 @@ export function createGame(ctx, { quality } = {}) {
     const active = playing && !uiOpen();
     const move = active ? input.readMove() : ZERO;
     if (!active) input.readMove();
+    if (input.takeBrake()) player.stop();
     fly.controls(player.state.mode, input.held, ctl);
     ctl.jump = active && input.takeJump();
     if (!active) { ctl.sprint = ctl.up = ctl.down = false; }
