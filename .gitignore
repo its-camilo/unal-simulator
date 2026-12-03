@@ -1,0 +1,6 @@
+stanford-ref/
+runs/
+tools/.osm-cache/
+__pycache__/
+node_modules/
+*.log
