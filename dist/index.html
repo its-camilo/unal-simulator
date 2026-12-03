@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Ciudad Universitaria · UNAL Bogotá — Simulador UNAL Bogotá</title>
+<meta name="description" content="Simulador UNAL Bogotá: recorre la Ciudad Universitaria de la Universidad Nacional de Colombia, sede Bogotá. Proyecto no oficial, hecho por estudiantes.">
+<style>
+  /* Estilos mínimos en línea: la barra de carga y el título pintan antes que el JS. */
+  :root {
+    --ink: 255, 255, 255;            /* un solo color de texto; jerarquía por opacidad */
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #16283f; color: rgb(var(--ink)); font-family: var(--font); }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .glass {
+    background: rgba(12, 18, 26, 0.38);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgba(var(--ink), 0.12); border-radius: 14px;
+  }
+  .t1 { color: rgba(var(--ink), 1); }
+  .t2 { color: rgba(var(--ink), 0.78); }
+  .t3 { color: rgba(var(--ink), 0.55); }
+
+  #title {
+    position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    background: linear-gradient(180deg, #1d3a5f 0%, #3c5f7e 55%, #2f4a44 100%);
+    transition: background 0.8s ease, opacity 0.5s ease;
+    z-index: 10;
+  }
+  body.loaded #title { background: linear-gradient(180deg, rgba(10, 18, 30, 0.55) 0%, rgba(10, 18, 30, 0.05) 45%, rgba(10, 18, 30, 0.45) 100%); }
+  body.playing #title { opacity: 0; pointer-events: none; }
+  #title .card { width: min(460px, 100%); padding: 26px 26px 20px; text-align: center; }
+  #title h1 { margin: 0; font-size: clamp(26px, 6vw, 40px); font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
+  #title .sub { margin: 8px 0 22px; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; }
+  #load { margin: 0 auto 6px; width: 100%; height: 6px; border-radius: 3px; background: rgba(var(--ink), 0.14); overflow: hidden; }
+  #load-bar { width: 100%; height: 100%; background: rgba(var(--ink), 0.9); transform-origin: 0 50%; transform: scaleX(0.02); transition: transform 0.25s ease; }
+  #load-status { font-size: 13px; min-height: 1.3em; }
+  #load-error { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+  /* Menú: aparece cuando el mundo está listo. Con el flyover en vivo la tarjeta baja a la izquierda. */
+  #menu { display: none; flex-direction: column; gap: 10px; margin: 20px auto 0; width: min(300px, 100%); }
+  #menu button { width: 100%; }
+  #menu #play { min-height: 52px; font-size: 15px; letter-spacing: 0.22em; }
+  body.loaded #menu { display: flex; }
+  body.loaded #load, body.loaded #load-status { display: none; }
+  body.load-failed #load-bar { background: rgba(var(--ink), 0.35); }
+  #title-who { min-height: 1.2em; margin-top: 10px; font-size: 13px; }
+  body.loaded #title { justify-content: flex-end; align-items: flex-start; }
+  body.loaded #title .card { width: min(380px, 100%); text-align: left; padding: 22px; }
+  body.loaded #title h1 { font-size: clamp(24px, 4.4vw, 32px); }
+  body.loaded #menu { margin-left: 0; }
+  body.title-panel #title .card, body.customizing #title .card { opacity: 0; pointer-events: none; }
+  body.customizing #title { background: none; pointer-events: none; }
+  body.title-panel #title-place, body.customizing #title-place { opacity: 0 !important; }
+  #title .card { transition: opacity 0.3s ease; }
+  #title-place {
+    position: fixed; left: 50%; top: max(22px, env(safe-area-inset-top)); transform: translateX(-50%);
+    font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; text-align: center; white-space: nowrap;
+    text-shadow: 0 1px 4px rgba(6, 8, 20, 0.7); opacity: 0; pointer-events: none;
+  }
+  body.loaded:not(.playing) #title-place.show { animation: place-in 9s ease forwards; }
+  @keyframes place-in { 0% { opacity: 0; } 10%, 82% { opacity: 0.92; } 100% { opacity: 0; } }
+  @media (max-width: 560px) {
+    body.loaded #title { align-items: stretch; }
+    body.loaded #title .card { width: 100%; text-align: center; }
+    body.loaded #menu { margin: 16px auto 0; }
+    #title-place { white-space: normal; width: 90%; }
+  }
+  #title .fine { margin-top: 18px; font-size: 12px; line-height: 1.5; }
+  #title a { color: inherit; }
+  #credit {
+    position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom));
+    padding: 4px 10px; font-size: 11px; z-index: 20; border-radius: 8px;
+  }
+  #context-lost {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30;
+    padding: 22px 26px; text-align: center; cursor: pointer; font-size: 15px; line-height: 1.5;
+  }
+  [hidden] { display: none !important; }
+</style>
+<link rel="stylesheet" href="./assets/hud-UQW2WGNP.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="title">
+  <div class="card glass">
+    <h1 class="t1">Ciudad Universitaria · UNAL Bogotá</h1>
+    <div class="sub t2">Simulador UNAL Bogotá</div>
+    <div id="load"><div id="load-bar"></div></div>
+    <div id="load-status" class="t3">Cargando…</div>
+    <div id="load-error" class="t2" role="alert" hidden></div>
+    <div id="menu">
+      <button id="play" class="btn solid" type="button">Jugar</button>
+      <button id="btn-customize" class="btn" type="button">Personalizar personaje</button>
+      <button id="btn-settings" class="btn" type="button">Ajustes</button>
+    </div>
+    <div id="title-who" class="t2"></div>
+    <div class="fine t3">
+      Proyecto no oficial, hecho por estudiantes. Sin sello ni aval de la Universidad Nacional.<br>
+      Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>
+    </div>
+  </div>
+  <noscript><p class="t2">Este simulador necesita JavaScript y WebGL 2.</p></noscript>
+</div>
+<div id="title-place" class="t1" aria-live="polite"></div>
+
+<div id="credit" class="glass t2">(c) <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap contributors</a></div>
+
+<div id="context-lost" class="glass t1" hidden>Se perdió el contexto gráfico.<br><span class="t2">Toca para recargar en calidad Baja.</span></div>
+
+<script>
+  // Vigía del arranque (script clásico: corre aunque el módulo no descargue o no parsee). Muestra errores
+  // legibles en la pantalla de carga en vez de dejar la barra quieta. main.js pone __unalBooted al evaluar.
+  (function () {
+    function show(msg) {
+      if (document.body.classList.contains('loaded')) return;
+      var e = document.getElementById('load-error'), s = document.getElementById('load-status');
+      if (!e || !e.hidden) return;
+      e.textContent = msg; e.hidden = false; if (s) s.textContent = 'No se pudo cargar';
+      document.body.classList.add('load-failed');
+    }
+    window.__unalBootError = show;
+    window.addEventListener('error', function (ev) {
+      var t = ev.target;
+      if (t && t !== window && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+        show('No se pudo descargar ' + (t.src || t.href || 'un archivo del juego') + '. Revisa la conexión y recarga la página.');
+      } else if (!window.__unalBooted) {
+        show('El código del juego falló al arrancar: ' + (ev.message || 'error desconocido') + '. Recarga la página o prueba otro navegador.');
+      }
+    }, true);
+    setTimeout(function () {
+      if (window.__unalBooted) return;
+      var s = document.getElementById('load-status');
+      if (s && document.getElementById('load-error').hidden) s.textContent = 'Sigue descargando el código del juego… si no avanza, recarga la página.';
+    }, 12000);
+  })();
+</script>
+<link rel="modulepreload" href="./assets/main-O2HDHP2S.js">
+<script type="module" src="./assets/main-O2HDHP2S.js" onerror="window.__unalBootError && __unalBootError('No se pudo descargar el código del juego. Revisa la conexión y recarga la página.')"></script>
+</body>
+</html>

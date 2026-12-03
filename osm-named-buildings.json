@@ -1,0 +1,2246 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-02T05:27:11Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 24249757,
+  "tags": {
+    "addr:housenumber": "50 - 51",
+    "addr:street": "Calle 44",
+    "building": "yes",
+    "check_date": "2025-10-25",
+    "government": "administrative",
+    "name": "Dirección de Sanidad Policía Nacional",
+    "office": "government",
+    "phone": "+57 601 2207400"
+  }
+},
+{
+  "type": "way",
+  "id": 24265818,
+  "tags": {
+    "addr:full": "Avenida Dorado No. 44 A - 40",
+    "amenity": "library",
+    "building": "university",
+    "building:levels": "3",
+    "building:material": "brick",
+    "name": "Hemeroteca Nacional"
+  }
+},
+{
+  "type": "way",
+  "id": 24265820,
+  "tags": {
+    "building": "university",
+    "name": "Departamento de Ciencias de Producción Animal (561)",
+    "ref": "561"
+  }
+},
+{
+  "type": "way",
+  "id": 24265822,
+  "tags": {
+    "building": "university",
+    "building:use": "stable",
+    "name": "Bioterio y Establos de Producción (561C)",
+    "ref": "561C"
+  }
+},
+{
+  "type": "way",
+  "id": 24265825,
+  "tags": {
+    "building": "university",
+    "name": "Comportamiento Animal (561D)",
+    "ref": "561D"
+  }
+},
+{
+  "type": "way",
+  "id": 24265827,
+  "tags": {
+    "building": "university",
+    "name": "Facultad de Agronomía",
+    "ref": "500"
+  }
+},
+{
+  "type": "way",
+  "id": 24265840,
+  "tags": {
+    "alt_name": "Facultad de Odontología",
+    "amenity": "dentist",
+    "building": "university",
+    "name": "Odontología (210)",
+    "ref": "210"
+  }
+},
+{
+  "type": "way",
+  "id": 24265846,
+  "tags": {
+    "alt_name": "Facultad de Química",
+    "building": "university",
+    "name": "Química",
+    "ref": "451",
+    "toilets": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 24265851,
+  "tags": {
+    "alt_name": "Facultad de Bellas Artes",
+    "building": "university",
+    "name": "Bellas Artes",
+    "ref": "301"
+  }
+},
+{
+  "type": "way",
+  "id": 24265854,
+  "tags": {
+    "amenity": "theatre",
+    "building": "university",
+    "capacity": "1619",
+    "check_date": "2024-11-27",
+    "name": "Auditorio Leon de Greiff",
+    "ref": "104"
+  }
+},
+{
+  "type": "way",
+  "id": 24265855,
+  "tags": {
+    "alt_name": "Biblioteca Francisco d Paula Santander",
+    "amenity": "library",
+    "building": "university",
+    "name": "Biblioteca Central - Gabriel García Márquez",
+    "ref": "102",
+    "toilets": "yes",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 24265857,
+  "tags": {
+    "alt_name": "Facultad de Derecho, Ciencias Políticas y Sociales",
+    "building": "university",
+    "building:levels": "2",
+    "name": "Derecho y Ciencias Políticas",
+    "note": "Edificio en contingencia, se encuentra cerrado, sus actividades se trasladaron al 610",
+    "ref": "201"
+  }
+},
+{
+  "type": "way",
+  "id": 24265859,
+  "tags": {
+    "alt_name": "Edificio Orlando Fals Borda",
+    "building": "university",
+    "building:levels": "2",
+    "name": "Sociología",
+    "ref": "205"
+  }
+},
+{
+  "type": "way",
+  "id": 24265862,
+  "tags": {
+    "building": "university",
+    "name": "Museo de Arquitectura Leopoldo Rother",
+    "ref": "207",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "way",
+  "id": 24265864,
+  "tags": {
+    "building": "university",
+    "building:levels": "4",
+    "name": "Edificio Francisco de Paula Santander",
+    "ref": "217"
+  }
+},
+{
+  "type": "way",
+  "id": 24265866,
+  "tags": {
+    "building": "university",
+    "building:levels": "4",
+    "height": "8",
+    "name": "Edificio Antonio Nariño",
+    "ref": "214"
+  }
+},
+{
+  "type": "way",
+  "id": 24265868,
+  "tags": {
+    "building": "university",
+    "name": "Centro Polideportivo",
+    "ref": "103"
+  }
+},
+{
+  "type": "way",
+  "id": 24265870,
+  "tags": {
+    "building": "yes",
+    "check_date": "2024-11-27",
+    "emergency": "yes",
+    "name": "Torre de Enfermería",
+    "ref": "101"
+  }
+},
+{
+  "type": "way",
+  "id": 24265872,
+  "tags": {
+    "alt_name": "Museo de Arte",
+    "building": "university",
+    "name": "Museo de Arte de la Universidad Nacional de Colombia",
+    "ref": "317",
+    "tourism": "museum",
+    "wikidata": "Q5656585",
+    "wikipedia": "es:Museo de Arte de la Universidad Nacional de Colombia"
+  }
+},
+{
+  "type": "way",
+  "id": 24265874,
+  "tags": {
+    "building": "university",
+    "name": "Conservatorio de Musica",
+    "ref": "305"
+  }
+},
+{
+  "type": "way",
+  "id": 24265878,
+  "tags": {
+    "alt_name": "FEM",
+    "building": "university",
+    "building:levels": "3",
+    "name": "Yu Takeuchi (404)",
+    "ref": "404",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 24265879,
+  "tags": {
+    "alt_name": "Laboratorio de ensayo de materiales (406)",
+    "building": "university",
+    "name": "Instituto de Extension e Investigacion",
+    "ref": "406",
+    "short_name": "IEI"
+  }
+},
+{
+  "type": "way",
+  "id": 24265881,
+  "tags": {
+    "building": "university",
+    "name": "Laboratorios de ingeniería",
+    "ref": "411",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 24265882,
+  "tags": {
+    "building": "university",
+    "name": "Playa de Modelos",
+    "ref": "410"
+  }
+},
+{
+  "type": "way",
+  "id": 24265883,
+  "tags": {
+    "building": "university",
+    "name": "Laboratorio de Hidráulica",
+    "ref": "408"
+  }
+},
+{
+  "type": "way",
+  "id": 24265884,
+  "tags": {
+    "alt_name": "Facultad de Economía",
+    "building": "university",
+    "building:levels": "2",
+    "name": "Economía",
+    "ref": "310"
+  }
+},
+{
+  "type": "way",
+  "id": 24265885,
+  "tags": {
+    "building": "university",
+    "name": "Construcciones SINDU",
+    "ref": "314"
+  }
+},
+{
+  "type": "way",
+  "id": 24265886,
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2024-12-17",
+    "denomination": "catholic",
+    "name": "Capilla (251)",
+    "ref": "251",
+    "religion": "christian",
+    "roof:shape": "gabled"
+  }
+},
+{
+  "type": "way",
+  "id": 24265888,
+  "tags": {
+    "building": "university",
+    "name": "Departamento de Lenguas Extranjeras (229)",
+    "ref": "229"
+  }
+},
+{
+  "type": "way",
+  "id": 24265889,
+  "tags": {
+    "building": "university",
+    "name": "Auditorios, Anfiteatros y Microbiología (503)",
+    "ref": "503"
+  }
+},
+{
+  "type": "way",
+  "id": 24265890,
+  "tags": {
+    "amenity": "animal_shelter",
+    "animal_shelter:release": "yes",
+    "building": "university",
+    "name": "Unidad de Apoyo y Rescate a Animales Salvages (504)",
+    "ref": "504"
+  }
+},
+{
+  "type": "way",
+  "id": 24265891,
+  "tags": {
+    "building": "university",
+    "name": "Aulas y Laboratorio de Histopatología e Inceminación Artificial (502)",
+    "ref": "502"
+  }
+},
+{
+  "type": "way",
+  "id": 24265892,
+  "tags": {
+    "amenity": "veterinary",
+    "animal_shelter:release": "yes",
+    "building": "university",
+    "name": "Cirugía y Clínica de Grandes Animales (501)",
+    "ref": "501"
+  }
+},
+{
+  "type": "way",
+  "id": 24265893,
+  "tags": {
+    "building": "university",
+    "building:use": "stable",
+    "name": "Laboratorio Inceminación y Corral Equinos (505)",
+    "ref": "505"
+  }
+},
+{
+  "type": "way",
+  "id": 24265894,
+  "tags": {
+    "building": "university",
+    "building:use": "stable",
+    "name": "Laboratorio Patología Clínica y corral bovinos (506)",
+    "ref": "506"
+  }
+},
+{
+  "type": "way",
+  "id": 24265896,
+  "tags": {
+    "alt_name": "Facultad de Ciencias",
+    "building": "university",
+    "name": "Ciencias",
+    "ref": "476"
+  }
+},
+{
+  "type": "way",
+  "id": 24265897,
+  "tags": {
+    "building": "university",
+    "is_in": "Universidad Nacional de Colombia",
+    "name": "Aulas de Ingeniería",
+    "ref": "453",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 24265898,
+  "tags": {
+    "alt_name": "IICA - CIRA",
+    "building": "university",
+    "name": "Instituto Interamericano de Cooperación para la Agricultura",
+    "ref": "606",
+    "short_name": "IICA"
+  }
+},
+{
+  "type": "way",
+  "id": 24265899,
+  "tags": {
+    "building": "university",
+    "name": "Centro de Cómputo (608)",
+    "ref": "608"
+  }
+},
+{
+  "type": "way",
+  "id": 24265900,
+  "tags": {
+    "alt_name": "FDCPS - (610)",
+    "building": "university",
+    "building:levels": "3",
+    "name": "Facultad de Derecho, Ciencias Políticas y Sociales",
+    "note": "Habilitado como facultad de derecho por contingencia en el edificio de derecho",
+    "ref": "610",
+    "short_name": "FDCPS"
+  }
+},
+{
+  "type": "way",
+  "id": 24265905,
+  "tags": {
+    "building": "university",
+    "name": "Laboratorio de Química Ingeominas (615)",
+    "ref": "615"
+  }
+},
+{
+  "type": "way",
+  "id": 24265906,
+  "tags": {
+    "alt_name": "Ingeominas (631)",
+    "building": "public",
+    "name": "Servicio Geológico Colombiano",
+    "office": "government",
+    "ref": "631",
+    "website": "http://www.ingeominas.gov.co"
+  }
+},
+{
+  "type": "way",
+  "id": 24265907,
+  "tags": {
+    "alt_name": "Facultad Biología",
+    "building": "university",
+    "name": "Biología",
+    "ref": "421"
+  }
+},
+{
+  "type": "way",
+  "id": 24265909,
+  "tags": {
+    "building": "university",
+    "name": "Instituto de Ciencias Naturales",
+    "ref": "425",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 24265911,
+  "tags": {
+    "building": "university",
+    "layer": "1",
+    "name": "Taller de Imprenta",
+    "ref": "433"
+  }
+},
+{
+  "type": "way",
+  "id": 24265938,
+  "tags": {
+    "building": "university",
+    "building:levels": "5",
+    "building:material": "brick",
+    "name": "Edificio Uriel Gutiérrez (861)",
+    "ref": "861"
+  }
+},
+{
+  "type": "way",
+  "id": 24313862,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Calle 53B",
+    "building": "yes",
+    "name": "CC Galerias",
+    "shop": "mall",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 24313863,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Carrera 27",
+    "building": "yes",
+    "name": "Carulla",
+    "shop": "supermarket",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 24410538,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Centro de Compostaje (500L)",
+    "ref": "500L"
+  }
+},
+{
+  "type": "way",
+  "id": 24410539,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500I)",
+    "ref": "500I"
+  }
+},
+{
+  "type": "way",
+  "id": 24410540,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500O)",
+    "ref": "500O"
+  }
+},
+{
+  "type": "way",
+  "id": 24410541,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500J)",
+    "ref": "500J"
+  }
+},
+{
+  "type": "way",
+  "id": 24410544,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500K)",
+    "ref": "500K"
+  }
+},
+{
+  "type": "way",
+  "id": 24410546,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Programación (500H)",
+    "ref": "500H"
+  }
+},
+{
+  "type": "way",
+  "id": 24410547,
+  "tags": {
+    "alt_name": "Facultad de Agronomía",
+    "building": "university",
+    "name": "Planta de Leches y Vegetales (500A)",
+    "ref": "500A"
+  }
+},
+{
+  "type": "way",
+  "id": 24410551,
+  "tags": {
+    "amenity": "community_centre",
+    "building": "university",
+    "leisure": "sports_centre",
+    "name": "Concha Acústica (761)",
+    "ref": "761",
+    "roof:shape": "gabled",
+    "sport": "volleyball;basketball",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 24410560,
+  "tags": {
+    "building": "university",
+    "name": "Unidad Camilo Torres UN",
+    "ref": "B-3"
+  }
+},
+{
+  "type": "way",
+  "id": 24410562,
+  "tags": {
+    "alt_name": "Instituto Geográfico Agustín Codazzi (621)",
+    "building": "public",
+    "name": "Instituto Geográfico Agustín Codazzi",
+    "ref": "621",
+    "wikidata": "Q3152313",
+    "wikipedia": "es:Instituto Geográfico Agustín Codazzi"
+  }
+},
+{
+  "type": "way",
+  "id": 24410565,
+  "tags": {
+    "addr:housenumber": "413",
+    "alt_name": "OAN",
+    "building": "university",
+    "name": "Observatorio Astronómico (413)",
+    "ref": "413"
+  }
+},
+{
+  "type": "way",
+  "id": 24410566,
+  "tags": {
+    "alt_name": "Facultad de Farmacia",
+    "building": "university",
+    "name": "Farmacia",
+    "ref": "450"
+  }
+},
+{
+  "type": "way",
+  "id": 28640079,
+  "tags": {
+    "alt_name": "Facultad de Cine y Televisión",
+    "building": "university",
+    "is_in": "Universidad Nacional de Colombia",
+    "name": "Cine y Televisión (701)",
+    "ref": "701"
+  }
+},
+{
+  "type": "way",
+  "id": 117528581,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:postcode": "11321",
+    "addr:street": "Calle 44F",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Conjunto Residencial La Esmeralda"
+  }
+},
+{
+  "type": "way",
+  "id": 131891642,
+  "tags": {
+    "building": "university",
+    "name": "Laboratorio de Ensayos Hidráulicos",
+    "ref": "409"
+  }
+},
+{
+  "type": "way",
+  "id": 158522750,
+  "tags": {
+    "amenity": "college",
+    "building": "university",
+    "name": "CADE Ingeniería"
+  }
+},
+{
+  "type": "way",
+  "id": 175169773,
+  "tags": {
+    "building": "university",
+    "name": "Laboratorio de Control de Calidad (500C)",
+    "ref": "500C"
+  }
+},
+{
+  "type": "way",
+  "id": 175662047,
+  "tags": {
+    "alt_name": "Facultad Ingenieria",
+    "building": "university",
+    "name": "Ingenieria",
+    "ref": "401",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 183519873,
+  "tags": {
+    "addr:housename": "LIQ",
+    "building": "university",
+    "name": "Laboratorio de Ingeniería Química",
+    "ref": "412",
+    "source": "Bing aereal imagery"
+  }
+},
+{
+  "type": "way",
+  "id": 183670013,
+  "tags": {
+    "building": "university",
+    "name": "Aulas de Informática (477)",
+    "ref": "477"
+  }
+},
+{
+  "type": "way",
+  "id": 183671727,
+  "tags": {
+    "amenity": "kindergarten",
+    "building": "university",
+    "check_date": "2024-07-20",
+    "name": "Jardin - UN (905)",
+    "ref": "905"
+  }
+},
+{
+  "type": "way",
+  "id": 183679637,
+  "tags": {
+    "building": "university",
+    "name": "Sala de Sistemas"
+  }
+},
+{
+  "type": "way",
+  "id": 183679947,
+  "tags": {
+    "building": "university",
+    "name": "Centro de Acopio de Residuos Sólidos (437)",
+    "ref": "437"
+  }
+},
+{
+  "type": "way",
+  "id": 185218968,
+  "tags": {
+    "addr:full": "Calle 57 A 30 25",
+    "building": "yes",
+    "name": "Asociación Plenitud"
+  }
+},
+{
+  "type": "way",
+  "id": 190135211,
+  "tags": {
+    "alt_name": "Edificio de Ciencia y Tecnología Luis Carlos Sarmiento Angulo",
+    "building": "university",
+    "building:levels": "4",
+    "loc_name": "Biblioteca de Ingeniería",
+    "name": "Edificio de Ciencia y Tecnología",
+    "ref": "454",
+    "roof:levels": "1",
+    "short_name": "CyT",
+    "toilets": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 190139939,
+  "tags": {
+    "building": "university",
+    "name": "laboratorio maquinas"
+  }
+},
+{
+  "type": "way",
+  "id": 190139943,
+  "tags": {
+    "building": "university",
+    "name": "Posgrados en Materiales y Procesos de Manofactura",
+    "ref": "407",
+    "toilets": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 190139945,
+  "tags": {
+    "addr:housenumber": "405",
+    "alt_name": "Piscina",
+    "building": "university",
+    "name": "Posgrados en Matematicas y Fisica (405)",
+    "ref": "405"
+  }
+},
+{
+  "type": "way",
+  "id": 190150027,
+  "tags": {
+    "building": "university",
+    "name": "Posgrado de Química y Carbones",
+    "ref": "452",
+    "toilets": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 190152165,
+  "tags": {
+    "alt_name": "Facultad de Medicina",
+    "building": "university",
+    "name": "Medicina (471)",
+    "ref": "471"
+  }
+},
+{
+  "type": "way",
+  "id": 190155258,
+  "tags": {
+    "alt_name": "Facultad de Medicina",
+    "amenity": "animal_shelter",
+    "building": "university",
+    "name": "Perrera (473)",
+    "ref": "473"
+  }
+},
+{
+  "type": "way",
+  "id": 190155854,
+  "tags": {
+    "amenity": "veterinary",
+    "building": "university",
+    "name": "Clínica de Pequeños Animales",
+    "opening_hours": "Mo-Fr 08:00-16:00",
+    "ref": "507"
+  }
+},
+{
+  "type": "way",
+  "id": 190155855,
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "regional;sandwich",
+    "internet_access": "no",
+    "internet_access:fee": "no",
+    "name": "Restaurante veterinaria",
+    "opening_hours": "Mo-Fr 08:30-15:00, Sa 08:00-13:00",
+    "outdoor_seating": "yes",
+    "smoking": "outside",
+    "takeaway": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 190155859,
+  "tags": {
+    "amenity": "pharmacy",
+    "building": "university",
+    "name": "Farmacia y Oficinas (510)",
+    "ref": "510"
+  }
+},
+{
+  "type": "way",
+  "id": 190156137,
+  "tags": {
+    "building": "university",
+    "name": "Cafetería Odontología (211)",
+    "ref": "211"
+  }
+},
+{
+  "type": "way",
+  "id": 190156139,
+  "tags": {
+    "building": "university",
+    "name": "Cafetería Campus (213)",
+    "ref": "213"
+  }
+},
+{
+  "type": "way",
+  "id": 190156141,
+  "tags": {
+    "addr:street": "Avenida Calle 26",
+    "amenity": "bank",
+    "atm": "yes",
+    "building": "yes",
+    "name": "Banco Popular",
+    "ref": "230",
+    "source": "Kaart Ground Survey 2017",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 190156516,
+  "tags": {
+    "alt_name": "Bloque II Facultad Ciencias Económicas",
+    "building": "university",
+    "building:levels": "4",
+    "name": "Ciencias Económicas II (311)",
+    "ref": "311"
+  }
+},
+{
+  "type": "way",
+  "id": 190289312,
+  "tags": {
+    "building": "university",
+    "name": "Supermercado (500D)",
+    "ref": "500D"
+  }
+},
+{
+  "type": "way",
+  "id": 190289315,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Control (500F)",
+    "ref": "500F"
+  }
+},
+{
+  "type": "way",
+  "id": 190289316,
+  "tags": {
+    "building": "university",
+    "name": "Caseta de Servicios (500G)",
+    "ref": "500G"
+  }
+},
+{
+  "type": "way",
+  "id": 190289317,
+  "tags": {
+    "building": "university",
+    "name": "Caseta de Máquinas (500E)",
+    "ref": "500E"
+  }
+},
+{
+  "type": "way",
+  "id": 190507508,
+  "tags": {
+    "building": "university",
+    "name": "Galpón de Biología (632)",
+    "ref": "562"
+  }
+},
+{
+  "type": "way",
+  "id": 190507510,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:housenumber": "52-95",
+    "addr:street": "Carrera 37",
+    "amenity": "university",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Facultad de Odontología Universidad Nacional de Colombia",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 191327609,
+  "tags": {
+    "building": "university",
+    "name": "Talleres y Vestieres de Mantenimiento (438)",
+    "ref": "438"
+  }
+},
+{
+  "type": "way",
+  "id": 191327610,
+  "tags": {
+    "building": "university",
+    "layer": "1",
+    "name": "Talleres de Mantenimiento",
+    "ref": "435"
+  }
+},
+{
+  "type": "way",
+  "id": 191327783,
+  "tags": {
+    "building": "yes",
+    "name": "Central Telefónica (614)",
+    "ref": "614"
+  }
+},
+{
+  "type": "way",
+  "id": 226023121,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500M)",
+    "ref": "500M"
+  }
+},
+{
+  "type": "way",
+  "id": 226023122,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500N)",
+    "ref": "500N"
+  }
+},
+{
+  "type": "way",
+  "id": 226023123,
+  "tags": {
+    "building": "greenhouse",
+    "name": "Invernadero de Crecimiento (500P)",
+    "ref": "500P"
+  }
+},
+{
+  "type": "way",
+  "id": 226023129,
+  "tags": {
+    "building": "office",
+    "name": "Oficinas docentes (508)",
+    "ref": "508"
+  }
+},
+{
+  "type": "way",
+  "id": 226023131,
+  "tags": {
+    "amenity": "crematorium",
+    "building": "university",
+    "name": "Horno Crematorio (561I)",
+    "ref": "561I"
+  }
+},
+{
+  "type": "way",
+  "id": 226186148,
+  "tags": {
+    "building": "warehouse",
+    "name": "Aulas y depócitos Unibiblos (561H)",
+    "ref": "561H"
+  }
+},
+{
+  "type": "way",
+  "id": 226186149,
+  "tags": {
+    "building": "university",
+    "name": "Bioterio de investigación (561F)",
+    "ref": "561F"
+  }
+},
+{
+  "type": "way",
+  "id": 226186150,
+  "tags": {
+    "alt_name": "Depósitos facultad de medicina",
+    "building": "university",
+    "name": "CEMU (480)",
+    "ref": "480"
+  }
+},
+{
+  "type": "way",
+  "id": 226186152,
+  "tags": {
+    "building": "university",
+    "name": "Archivo Central Histórico (500B)",
+    "ref": "500B"
+  }
+},
+{
+  "type": "way",
+  "id": 226186153,
+  "tags": {
+    "building": "university",
+    "name": "Investigaciones Avícolas (561C)",
+    "ref": "561E"
+  }
+},
+{
+  "type": "way",
+  "id": 226186154,
+  "tags": {
+    "building": "university",
+    "name": "Oficina de Producción Animal (561A)",
+    "ref": "561A"
+  }
+},
+{
+  "type": "way",
+  "id": 226186156,
+  "tags": {
+    "building": "university",
+    "name": "Talleres y aulas",
+    "ref": "309"
+  }
+},
+{
+  "type": "way",
+  "id": 226186157,
+  "tags": {
+    "building": "university",
+    "name": "Unibiblos (561G)",
+    "ref": "561G"
+  }
+},
+{
+  "type": "way",
+  "id": 226186158,
+  "tags": {
+    "amenity": "restaurant",
+    "building": "university",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Cafeteria de Medicina (474)",
+    "opening_hours": "Mo-Fr 08:30-20:00, Tu-Su 08:00-15:00; Sa 08:00-12:00",
+    "outdoor_seating": "yes",
+    "ref": "474",
+    "smoking": "no",
+    "stars": "4",
+    "takeaway": "yes",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 226318949,
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "El Arbolito"
+  }
+},
+{
+  "type": "way",
+  "id": 226318951,
+  "tags": {
+    "building": "university",
+    "name": "Parque Automotor",
+    "ref": "436"
+  }
+},
+{
+  "type": "way",
+  "id": 252078995,
+  "tags": {
+    "building": "university",
+    "building:levels": "3",
+    "name": "Aulas de Ciencias Humanas",
+    "ref": "212"
+  }
+},
+{
+  "type": "way",
+  "id": 280966400,
+  "tags": {
+    "building": "commercial",
+    "name": "Centro Servicios Claro"
+  }
+},
+{
+  "type": "way",
+  "id": 281956476,
+  "tags": {
+    "building": "yes",
+    "name": "Facultad de Enfermería (228)",
+    "ref": "228"
+  }
+},
+{
+  "type": "way",
+  "id": 391775833,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:country": "CO",
+    "addr:district": "Teusaquillo",
+    "addr:housename": "Edificio Silvania",
+    "addr:housenumber": "42-87",
+    "addr:state": "Distrito Capital",
+    "addr:street": "Carrera 24",
+    "addr:suburb": "La Soledad",
+    "building": "residential",
+    "building:levels": "5",
+    "name": "Edificio Silvania"
+  }
+},
+{
+  "type": "way",
+  "id": 394955630,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:country": "CO",
+    "addr:district": "Teusaquillo",
+    "addr:housenumber": "42-61",
+    "addr:street": "Carrera 24",
+    "addr:suburb": "La Soledad",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Edificio Covadonga"
+  }
+},
+{
+  "type": "way",
+  "id": 394955631,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:country": "CO",
+    "addr:district": "Teusaquillo",
+    "addr:housenumber": "42-73",
+    "addr:street": "Carrera 24",
+    "addr:suburb": "La Soledad",
+    "building": "yes",
+    "building:levels": "4",
+    "name": "Edificio Gutiérrez Parra"
+  }
+},
+{
+  "type": "way",
+  "id": 408468013,
+  "tags": {
+    "amenity": "food_court",
+    "building": "yes",
+    "name": "Comedor Central",
+    "opening_hours": "Mo-Fr 06:00-14:00, Sa 08:00-13:00",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 428833674,
+  "tags": {
+    "amenity": "theatre",
+    "building": "yes",
+    "description": "Zona de teatro donde se encuentra una escuela de actuación y se presentan diversas obras teatrales",
+    "name": "Teatro Bernardo Romero Lozano"
+  }
+},
+{
+  "type": "way",
+  "id": 428833675,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:housenumber": "Calle 46 No 28-50",
+    "addr:street": "Calle 46",
+    "building": "yes",
+    "building:levels": "5",
+    "name": "Edificio Guibesa",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 428833851,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:housenumber": "36A-18",
+    "addr:street": "Calle 53",
+    "building": "residential",
+    "building:levels": "4",
+    "name": "Edificio Mora"
+  }
+},
+{
+  "type": "way",
+  "id": 491165333,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Carrera 28 No. 46 - 72",
+    "building": "yes",
+    "building:levels": "7",
+    "name": "Edificio Santa Mónica"
+  }
+},
+{
+  "type": "way",
+  "id": 497004647,
+  "tags": {
+    "addr:street": "Calle 51",
+    "building": "yes",
+    "name": "Panadería-Pastelería La fina",
+    "shop": "bakery",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 529816624,
+  "tags": {
+    "addr:city": "Bogota D.C.",
+    "addr:street": "Avenida El Dorado",
+    "building": "hotel",
+    "building:levels": "7",
+    "name": "hotel San Pablo"
+  }
+},
+{
+  "type": "way",
+  "id": 531563744,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:street": "Avenida Norte-Quito-Sur",
+    "amenity": "fuel",
+    "brand": "Primax",
+    "brand:wikidata": "Q62332638",
+    "building": "roof",
+    "layer": "1",
+    "name": "Primax",
+    "old_name": "Esso",
+    "operator": "Primax",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 531978084,
+  "tags": {
+    "addr:street": "Calle 44",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Carbon y Pez",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 531978090,
+  "tags": {
+    "addr:street": "Calle 44",
+    "amenity": "cafe",
+    "building": "yes",
+    "name": "Fruteria",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 531978091,
+  "tags": {
+    "addr:street": "Calle 44",
+    "building": "yes",
+    "name": "Caserón de la Finca Parrilla",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 531978092,
+  "tags": {
+    "addr:street": "Calle 44",
+    "amenity": "bank",
+    "atm": "yes",
+    "brand": "BBVA",
+    "brand:wikidata": "Q806189",
+    "building": "yes",
+    "name": "BBVA",
+    "official_name": "Banco Bilbao Vizcaya Argentaria",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533208108,
+  "tags": {
+    "addr:street": "Calle 53",
+    "building": "yes",
+    "name": "Flord el Campo",
+    "shop": "greengrocer",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533208113,
+  "tags": {
+    "addr:street": "Carrera 50",
+    "amenity": "kindergarten",
+    "building": "yes",
+    "check_date": "2025-01-06",
+    "name": "Jardín Infantil Genios",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533208119,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Carrera 50",
+    "building": "yes",
+    "internet_access": "wlan",
+    "name": "Biciclópolis",
+    "opening_hours": "Mo-Sa 09:00-18:00",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "payment:visa_debit": "yes",
+    "payment:visa_electron": "yes",
+    "phone": "+57 304 5456259",
+    "service:bicycle:bicycle": "yes",
+    "service:bicycle:bike": "yes",
+    "service:bicycle:cleaning": "yes",
+    "service:bicycle:clothing": "yes",
+    "service:bicycle:ebike": "yes",
+    "service:bicycle:parts": "yes",
+    "service:bicycle:pump": "yes",
+    "service:bicycle:rental": "yes",
+    "service:bicycle:repair": "yes",
+    "service:bicycle:retail": "yes",
+    "service:bicycle:sales": "yes",
+    "service:bicycle:service": "yes",
+    "service:bicycle:showroom": "yes",
+    "service:bicycle:spare_parts": "yes",
+    "service:bicycle:vending": "yes",
+    "service:bicycle:wheel": "yes",
+    "shop": "bicycle",
+    "source": "Kaart Ground Survey 2017;local knowledge",
+    "stroller": "yes",
+    "website": "https://www.instagram.com/biciclopolis.co",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 533267942,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Fisby",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533267945,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "Siboney",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533267948,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "La Firma",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533267950,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "Shilaoo",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533267953,
+  "tags": {
+    "addr:street": "Calle 53",
+    "brand": "ONLY",
+    "brand:wikidata": "Q61799370",
+    "building": "yes",
+    "name": "ONLY",
+    "shop": "clothes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533272603,
+  "tags": {
+    "addr:street": "Calle 53",
+    "building": "yes",
+    "name": "Facol",
+    "shop": "clothes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533272604,
+  "tags": {
+    "addr:street": "Calle 53",
+    "building": "yes",
+    "name": "Afrikan Club Bogota",
+    "shop": "yes",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533272605,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "La Tranpa Gold",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533391242,
+  "tags": {
+    "addr:street": "Calle 53",
+    "building": "commercial",
+    "name": "Cali Mio",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533392701,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "bank",
+    "atm": "yes",
+    "building": "yes",
+    "name": "Banco Popular",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533396634,
+  "tags": {
+    "addr:street": "Calle 53",
+    "amenity": "fast_food",
+    "brand": "McDonald's",
+    "brand:wikidata": "Q38076",
+    "brand:wikipedia": "en:McDonald's",
+    "building": "yes",
+    "cuisine": "burger",
+    "name": "McDonald's",
+    "source": "Kaart Ground Survey 2017",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 533405111,
+  "tags": {
+    "addr:street": "Carrera 28",
+    "amenity": "music_school",
+    "building": "yes",
+    "name": "Conservatorio Escuela de Musica Contemporanea",
+    "office": "educational_institution",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533426033,
+  "tags": {
+    "addr:housenumber": "37A-38",
+    "addr:street": "Avenida Calle 53",
+    "building": "residential",
+    "name": "Edificio Asle",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533426034,
+  "tags": {
+    "addr:housenumber": "37A-50",
+    "addr:street": "Avenida Calle 53",
+    "building": "residential",
+    "name": "Edificio Mandy",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533438841,
+  "tags": {
+    "addr:housenumber": "46-15",
+    "addr:street": "Diagonal 57",
+    "building": "residential",
+    "name": "Alsacia",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533624775,
+  "tags": {
+    "addr:street": "Carrera 24",
+    "building": "yes",
+    "name": "Bendito El Pan",
+    "shop": "bakery",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533629014,
+  "tags": {
+    "addr:street": "Calle 50",
+    "building": "yes",
+    "name": "Pintura electrostatica",
+    "shop": "car_repair",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533642498,
+  "tags": {
+    "addr:street": "Carrera 24",
+    "amenity": "fast_food",
+    "brand": "El Corral",
+    "brand:wikidata": "Q4703422",
+    "brand:wikipedia": "en:Hamburguesas El Corral",
+    "building": "yes",
+    "cuisine": "burger",
+    "name": "El Corral",
+    "official_name": "Hamburguesas El Corral",
+    "source": "Kaart Ground Survey 2017",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 533666829,
+  "tags": {
+    "addr:street": "Carrera 24",
+    "building": "yes",
+    "leisure": "fitness_centre",
+    "name": "JJ Gym",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533670937,
+  "tags": {
+    "addr:street": "Calle 50",
+    "building": "yes",
+    "name": "Junta Regional de Calificación de Invalidez de Bogotá y Cundinamarca",
+    "office": "government",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533670941,
+  "tags": {
+    "addr:street": "Calle 50",
+    "building": "yes",
+    "name": "Junta Regional de Calificación de Invalidez de Bogotá y Cundinamarca",
+    "office": "government",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533670943,
+  "tags": {
+    "addr:street": "Carrera 25",
+    "building": "yes",
+    "name": "Cajas Automaticas",
+    "shop": "car",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533680520,
+  "tags": {
+    "addr:street": "Calle 51",
+    "amenity": "cafe",
+    "building": "yes",
+    "name": "Delis",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533680524,
+  "tags": {
+    "addr:street": "Calle 51",
+    "building": "yes",
+    "name": "Lavanderia Multiexito",
+    "shop": "laundry",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533683644,
+  "tags": {
+    "addr:street": "Carrera 27A",
+    "amenity": "dentist",
+    "building": "yes",
+    "healthcare": "dentist",
+    "name": "Centro de Salud Oral",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533683645,
+  "tags": {
+    "addr:street": "Calle 52",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Penelope",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533683648,
+  "tags": {
+    "addr:street": "Calle 52",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Arroz Paisa",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533683652,
+  "tags": {
+    "addr:street": "Calle 52",
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "Exámenes Médicos Para el Pase",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533823946,
+  "tags": {
+    "addr:street": "Carrera 28A",
+    "building": "yes",
+    "name": "Boulevard 50"
+  }
+},
+{
+  "type": "way",
+  "id": 533836242,
+  "tags": {
+    "addr:street": "Carrera 28 Bis",
+    "building": "kindergarten",
+    "name": "Los Pastorcitos",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533884600,
+  "tags": {
+    "addr:street": "Carrera 27",
+    "building": "yes",
+    "name": "El Conquistador",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533884601,
+  "tags": {
+    "addr:street": "Calle 46",
+    "amenity": "clinic",
+    "building": "yes",
+    "healthcare": "clinic",
+    "name": "Corsanemos",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533884602,
+  "tags": {
+    "addr:street": "Calle 53B",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "catholic",
+    "name": "Madre del Salvador",
+    "religion": "christian",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533893070,
+  "tags": {
+    "addr:housenumber": "47A-4",
+    "addr:street": "Avenida Carrera 30",
+    "building": "yes",
+    "name": "Edificio Capillana",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 533893075,
+  "tags": {
+    "addr:street": "Avenida Carrera 30",
+    "amenity": "fast_food",
+    "brand": "El Corral",
+    "brand:wikidata": "Q4703422",
+    "brand:wikipedia": "en:Hamburguesas El Corral",
+    "building": "yes",
+    "cuisine": "burger",
+    "name": "El Corral",
+    "official_name": "Hamburguesas El Corral",
+    "source": "Kaart Ground Survey 2017",
+    "takeaway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 535613920,
+  "tags": {
+    "addr:housenumber": "38-10",
+    "addr:street": "Calle 57",
+    "building": "detached",
+    "building:levels": "1",
+    "name": "Centro de Expresion Artistica Mafalda"
+  }
+},
+{
+  "type": "way",
+  "id": 540441264,
+  "tags": {
+    "addr:street": "Avenida Calle 26",
+    "building": "apartments",
+    "name": "Edificio Ruthmy",
+    "source": "Kaart Ground Survey 2017;Mapi"
+  }
+},
+{
+  "type": "way",
+  "id": 540740677,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Calle 25B",
+    "building": "yes",
+    "name": "Balcones De Isabela",
+    "source": "Kaart Ground Survey 2017",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 540740678,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:housenumber": "No. 40-67",
+    "addr:street": "Calle 25B",
+    "building": "yes",
+    "name": "Estela",
+    "source": "Kaart Ground Survey 2017",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 540740679,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Calle 25B",
+    "building": "residential",
+    "name": "Edificio Ana Maria",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 540740682,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Avenida Carrera 40",
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Restaurante 3/4",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 540853873,
+  "tags": {
+    "addr:street": "Avenida Carrera 30",
+    "brand": "D1",
+    "brand:wikidata": "Q43403418",
+    "building": "yes",
+    "name": "D1",
+    "opening_hours": "Mo-Su 08:00-21:00",
+    "shop": "supermarket",
+    "source": "Kaart Ground Survey 2017",
+    "website": "https://www.d1.com.co/"
+  }
+},
+{
+  "type": "way",
+  "id": 541127754,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:street": "Avenida Carrera 30",
+    "building": "commercial",
+    "name": "Plaza De Carristos",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 541136558,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:housenumber": "46-76",
+    "addr:street": "Avenida Calle 53",
+    "building": "residential",
+    "name": "Rozalez",
+    "source": "Kaart Ground Survey 2017"
+  }
+},
+{
+  "type": "way",
+  "id": 556459770,
+  "tags": {
+    "building": "yes",
+    "name": "Museo de suelos de colombia",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "way",
+  "id": 681439541,
+  "tags": {
+    "building": "apartments",
+    "building:levels": "14",
+    "building:material": "brick",
+    "name": "Edificio Torre Central"
+  }
+},
+{
+  "type": "way",
+  "id": 681440186,
+  "tags": {
+    "building": "apartments",
+    "building:levels": "18",
+    "building:material": "brick",
+    "name": "Edificio Autopista El Dorado"
+  }
+},
+{
+  "type": "way",
+  "id": 682123439,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:housenumber": "44D",
+    "addr:postcode": "111321",
+    "addr:street": "Calle 44D",
+    "building": "residential",
+    "building:levels": "8",
+    "name": "Rafael Nuñez"
+  }
+},
+{
+  "type": "way",
+  "id": 746412972,
+  "tags": {
+    "architect": "Guillermo Fischer",
+    "building": "university",
+    "name": "Gloria Amparo Galeano Garcés (564)"
+  }
+},
+{
+  "type": "way",
+  "id": 1010406176,
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Carmelitas Misioneras",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1024962582,
+  "tags": {
+    "addr:housenumber": "57-43",
+    "addr:postcode": "111321",
+    "addr:street": "Carrera 37",
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Edificio Gross"
+  }
+},
+{
+  "type": "way",
+  "id": 1025045576,
+  "tags": {
+    "building": "yes",
+    "name": "Los Comuneros"
+  }
+},
+{
+  "type": "way",
+  "id": 1025070818,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:housenumber": "35A-22",
+    "addr:street": "Calle 56",
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Edificio Portal de Federmán"
+  }
+},
+{
+  "type": "way",
+  "id": 1068011193,
+  "tags": {
+    "building": "roof",
+    "building:material": "brick",
+    "name": "Edificio Uriel Gutiérrez (861)",
+    "ref": "861"
+  }
+},
+{
+  "type": "way",
+  "id": 1101372053,
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "cuisine": "mexican",
+    "name": "Los Jefazos"
+  }
+},
+{
+  "type": "way",
+  "id": 1101372054,
+  "tags": {
+    "addr:street": "Carrera 24",
+    "amenity": "veterinary",
+    "building": "yes",
+    "name": "Dog Kat Vet"
+  }
+},
+{
+  "type": "way",
+  "id": 1105076065,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:street": "Carrera 30",
+    "building": "yes",
+    "name": "Edificio Flamingo"
+  }
+},
+{
+  "type": "way",
+  "id": 1163748705,
+  "tags": {
+    "building": "yes",
+    "building:levels": "1,2,3,4",
+    "name": "303  Bloque B"
+  }
+},
+{
+  "type": "way",
+  "id": 1163748706,
+  "tags": {
+    "building": "college",
+    "building:levels": "1,2,3,4",
+    "name": "303C - Escuela de Cine y Television"
+  }
+},
+{
+  "type": "way",
+  "id": 1307361320,
+  "tags": {
+    "building": "apartments",
+    "name": "Mitré 49"
+  }
+},
+{
+  "type": "way",
+  "id": 1307361321,
+  "tags": {
+    "building": "apartments",
+    "name": "Sie7e"
+  }
+},
+{
+  "type": "way",
+  "id": 1307361322,
+  "tags": {
+    "building": "apartments",
+    "name": "Reserva 49"
+  }
+},
+{
+  "type": "way",
+  "id": 1450149983,
+  "tags": {
+    "building": "yes",
+    "hairdresser": "barber",
+    "name": "Arte y Belleza",
+    "shop": "hairdresser"
+  }
+},
+{
+  "type": "way",
+  "id": 1450149984,
+  "tags": {
+    "amenity": "cafe",
+    "building": "yes",
+    "name": "Veloo"
+  }
+},
+{
+  "type": "way",
+  "id": 1450149985,
+  "tags": {
+    "building": "yes",
+    "name": "Puentes que Unen",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "way",
+  "id": 1458573260,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:street": "Avenida Norte-Quito-Sur",
+    "building": "yes",
+    "name": "Lotería de Cundinamarca",
+    "operator": "Gobernación de Cundinamarca",
+    "shop": "lottery"
+  }
+},
+{
+  "type": "way",
+  "id": 1485142916,
+  "tags": {
+    "addr:city": "Bogotá",
+    "addr:street": "Avenida Carrera 30",
+    "building": "stadium",
+    "construction": "yes",
+    "email": "estadioelcampin@idrd.gov.co",
+    "leisure": "stadium",
+    "name": "Nuevo Estadio Nemesio Camacho",
+    "phone": "2356577",
+    "sport": "soccer",
+    "website": "https://www.idrd.gov.co/parques/escenarios-idrd/escenarios-idrd/estadio-nemesio-camacho-el-campin",
+    "wikidata": "Q179027",
+    "wikimedia_commons": "Category:Estadio Nemesio Camacho El Campín",
+    "wikipedia": "es:Estadio Nemesio Camacho El Campín"
+  }
+},
+{
+  "type": "way",
+  "id": 1564955871,
+  "tags": {
+    "addr:city": "Bogotá D.C.",
+    "addr:housenumber": "49-07",
+    "addr:postcode": "111311",
+    "addr:street": "Carrera 27",
+    "building": "residential",
+    "building:levels": "5",
+    "building:levels:underground": "1",
+    "name": "Edificio Belalcazar Norte"
+  }
+},
+{
+  "type": "way",
+  "id": 1572484746,
+  "tags": {
+    "amenity": "pub",
+    "building": "commercial",
+    "building:levels": "2",
+    "name": "Cafe - Licor Donde WIlly",
+    "smoking": "isolated"
+  }
+},
+{
+  "type": "way",
+  "id": 1572484747,
+  "tags": {
+    "amenity": "fast_food",
+    "building": "commercial",
+    "building:levels": "1",
+    "fast_food": "cafeteria",
+    "name": "Productos alimenticios Romanello",
+    "smoking": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1572484749,
+  "tags": {
+    "building": "apartments",
+    "building:levels": "5",
+    "name": "Loft Clara Isabel"
+  }
+},
+{
+  "type": "way",
+  "id": 1573144735,
+  "tags": {
+    "building": "yes",
+    "name": "Dinautos",
+    "shop": "car_repair"
+  }
+}
+
+  ]
+}
