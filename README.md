@@ -1,95 +1,75 @@
-# Simulador UNAL Bogotá
+[Español](README.es.md)
 
-Recorre la Ciudad Universitaria de la Universidad Nacional de Colombia, sede Bogotá, en el navegador: tercera
-persona, bici, vuelo, mapa con teletransporte, minimapa con el nombre de la zona y un reto cronometrado por
-las 5 plazas. La hora y la luz siguen la hora real de Bogotá (UTC−5). Se juega con teclado y mouse o en el
-celular (joystick virtual y botones). Un solo jugador, solo exteriores.
+# UNAL Bogotá Simulator
 
-**Proyecto no oficial**, hecho por estudiantes. No tiene sello, escudo ni aval de la Universidad Nacional de
-Colombia y no usa sus elementos de identidad visual registrados.
+Explore the Ciudad Universitaria of the Universidad Nacional de Colombia, Bogotá campus, in the browser: third person, bike, flight, a map with teleporting, a minimap showing the zone name, and a timed challenge across the 5 plazas. Time of day and lighting follow the real time in Bogotá (UTC−5). It is played with keyboard and mouse, or on a phone (virtual joystick and buttons). Single player, exteriors only.
 
-## Correrlo en local
+**Unofficial project**, made by students. It carries no seal or crest, has no endorsement from the Universidad Nacional de Colombia, and does not use its registered visual identity elements.
 
-Requisitos: Python 3 (servidor de desarrollo) y Node 18+ (build y check).
+## Run locally
+
+Requirements: Python 3 (development server) and Node 18+ (build and check).
 
 ```sh
-python3 tools/serve.py          # http://127.0.0.1:8000/  (sin caché, sirve la raíz del repo)
+python3 tools/serve.py          # http://127.0.0.1:8000/  (no cache, serves the repo root)
 ```
 
-Parámetros de URL: `?quality=low|medium|high|auto` fuerza la calidad sin guardarla.
-En la consola del navegador queda `window.unal` (sin paneles en pantalla): `unal.bench(120)`,
+URL parameters: `?quality=low|medium|high|auto` forces the quality level without saving it.
+The browser console exposes `window.unal` (no on-screen panels): `unal.bench(120)`,
 `unal.time.set(18)`, `unal.go(lat, lon)`, `unal.layers.trees.visible = false`, `unal.qualityCtl.describe()`.
 
-## Build y check
+## Build and check
 
 ```sh
-npm install                     # esbuild + puppeteer-core (solo desarrollo)
-node tools/build.mjs            # → dist/ (bundle minificado con hash, datos, GLB, vercel.json)
-node tools/check.mjs            # check headless sobre el repo: errores de consola, getError, screenshot, bench
-node tools/check.mjs --dist     # lo mismo sobre dist/ (correr antes de cada despliegue)
+npm install                     # esbuild + puppeteer-core (development only)
+node tools/build.mjs            # → dist/ (minified hashed bundle, data, GLB, vercel.json)
+node tools/check.mjs            # headless check on the repo: console errors, getError, screenshot, bench
+node tools/check.mjs --dist     # same on dist/ (run before every deploy)
 ```
 
-`check.mjs` usa el Chromium en caché de Playwright (`~/.cache/ms-playwright/`, o `CHROME=/ruta`) con WebGL por
-SwiftShader. Opciones: `--shot nombre --pos x,z --look yaw,pitch --hour H --width W --height H --dpr N
---frames N --quality Q --title`. Sale con código ≠ 0 si hay errores. Con SwiftShader los ms/frame son de CPU;
-draw calls y triángulos sí son los reales.
+`check.mjs` uses the Chromium cached by Playwright (`~/.cache/ms-playwright/`, or `CHROME=/path`) with WebGL via SwiftShader. Options: `--shot name --pos x,z --look yaw,pitch --hour H --width W --height H --dpr N --frames N --quality Q --title`. It exits with a non-zero code on errors. With SwiftShader the ms/frame figures are CPU-bound; draw calls and triangle counts are the real ones.
 
-`build.mjs` falla si `labs/`, `tools/`, `runs/` u otras herramientas de desarrollo llegan a `dist/`.
+`build.mjs` fails if `labs/`, `tools/`, `runs/` or other development tooling ends up in `dist/`.
 
-## Controles
+## Controls
 
-| Acción | Teclado / mouse | Celular |
+| Action | Keyboard / mouse | Phone |
 |---|---|---|
-| Moverse | WASD o flechas | joystick (mitad izquierda) |
-| Correr | Shift | pasar el borde del joystick o CORRER |
-| Saltar | Espacio | SALTAR |
-| Mirar | mouse (clic captura el puntero) | arrastrar en la mitad derecha |
-| Zoom de cámara | rueda | pellizcar |
-| Bici | E | BICI |
-| Volar / aterrizar | F (Espacio sube, Shift o Ctrl bajan) | VOLAR (SALTAR sube, CORRER baja) |
-| Cámara 1ª / 3ª persona | V | CÁMARA |
-| Mapa (teletransporte) | M | MAPA |
-| Reto 5 plazas | H | botón 5 |
-| Saludar | Q | — |
-| Ajustes / pausa | Esc | botón de engranaje |
+| Move | WASD or arrow keys | joystick (left half) |
+| Run | Shift | push past the joystick edge or CORRER |
+| Jump | Space | SALTAR |
+| Look | mouse (click captures the pointer) | drag on the right half |
+| Camera zoom | wheel | pinch |
+| Bike | E | BICI |
+| Fly / land | F (Space goes up, Shift or Ctrl go down) | VOLAR (SALTAR goes up, CORRER goes down) |
+| 1st / 3rd person camera | V | CÁMARA |
+| Map (teleport) | M | MAPA |
+| 5-plazas challenge | H | button 5 |
+| Wave | Q | — |
+| Settings / pause | Esc | gear button |
 
-Las teclas se reasignan en Ajustes (con "Restablecer teclas"). Ajustes también tiene calidad
-(Bajo/Medio/Alto/Auto), volumen (el juego aún no tiene sonido), sensibilidad de cámara, invertir Y y tamaño
-del joystick. El personaje (nombre, piel, complexión, estatura, pelo y ropa, con el verde institucional UNAL)
-se edita en PERSONALIZAR PERSONAJE. Todo se guarda en `localStorage` del navegador.
+Keys can be remapped in Settings (with "Restablecer teclas" to reset). Settings also has quality (Bajo/Medio/Alto/Auto), volume (the game has no sound yet), camera sensitivity, invert Y and joystick size. The character (name, skin, build, height, hair and clothes, with the UNAL institutional green) is edited in PERSONALIZAR PERSONAJE. Everything is saved in the browser's `localStorage`. (The in-game UI labels are in Spanish.)
 
-## Desplegar en Vercel
+## Deploy on Vercel
 
-El sitio es estático: se despliega la carpeta `dist/`, que ya trae su `vercel.json` con los headers de caché
-(assets con hash: 1 año `immutable`; datos y vendor: revalidar; `index.html`: `no-cache`).
+The site is static: the `dist/` folder is deployed, and it already includes its `vercel.json` with cache headers (hashed assets: 1 year `immutable`; data and vendor: revalidate; `index.html`: `no-cache`).
 
 ```sh
 node tools/build.mjs && node tools/check.mjs --dist
-npx vercel deploy dist            # vista previa
-npx vercel deploy dist --prod     # producción
+npx vercel deploy dist            # preview
+npx vercel deploy dist --prod     # production
 ```
 
-Desde el panel de Vercel: framework "Other", build command `node tools/build.mjs`, output directory `dist`
-(en ese caso copia `dist/vercel.json` a la raíz del repo, porque Vercel lee la configuración de la raíz del
-proyecto). Para volver atrás: "Promote" en un despliegue anterior, o revertir el commit y desplegar de nuevo.
+From the Vercel dashboard: framework "Other", build command `node tools/build.mjs`, output directory `dist` (in that case copy `dist/vercel.json` to the repo root, because Vercel reads configuration from the project root). To roll back: "Promote" a previous deployment, or revert the commit and deploy again.
 
-## Créditos
+## Credits
 
-- **Mapa**: datos © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), bajo la
-  [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). Huellas, vías, zonas verdes y
-  nombres vienen de OSM; el crédito está visible en el juego.
-- **Lista de edificios**: mapa "SOMOS CAMPUS" de la sede Bogotá (solo para nombres, códigos y ubicación
-  aproximada de edificios sin huella en OSM).
-- **Relieve**: sintético (no se usa DEM). No se usan datos de Copernicus ni LiDAR; si se añade un DEM
-  Copernicus GLO-30, hay que acreditar "© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018,
-  provisto bajo COPERNICUS por la Unión Europea y la ESA".
-- **Modelos 3D**: los 8 landmarks se modelaron en Blender (scripts bpy propios) a partir de fotos de
-  referencia; no se importó ningún modelo, foto ni textura de terceros.
-- **Colores institucionales** del personaje: paleta oficial publicada en identidad.unal.edu.co (verde
-  Pantone 376 C, RGB 148 180 59). Solo el color; no se usan escudo, logo ni tipografía Ancízar.
-- **Animación**: procedural (código propio); no hay clips de animación de terceros.
-- **Fuente**: la del sistema (`system-ui`); no se distribuye ninguna fuente.
-- **Motor**: [three.js](https://threejs.org/) r160 (MIT, `vendor/three-LICENSE`), con `GLTFLoader` y
-  `BufferGeometryUtils` de sus ejemplos (MIT).
-- Técnicas inspiradas en la guía pública de Stanford Simulator; el código, los shaders, la UI y los datos de
-  este proyecto son propios.
+- **Map**: data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). Footprints, roads, green areas and names come from OSM; the credit is visible in the game.
+- **Building list**: the "SOMOS CAMPUS" map of the Bogotá campus (only for names, codes and approximate location of buildings without an OSM footprint).
+- **Terrain**: synthetic (no DEM is used). No Copernicus or LiDAR data is used; if a Copernicus GLO-30 DEM is added, the credit "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA" is required.
+- **3D models**: the 8 landmarks were modeled in Blender (own bpy scripts) from reference photos; no third-party model, photo or texture was imported.
+- **Institutional colors** of the character: official palette published at identidad.unal.edu.co (green Pantone 376 C, RGB 148 180 59). Color only; no crest, logo or Ancízar typeface is used.
+- **Animation**: procedural (own code); there are no third-party animation clips.
+- **Font**: the system font (`system-ui`); no font is distributed.
+- **Engine**: [three.js](https://threejs.org/) r160 (MIT, `vendor/three-LICENSE`), with `GLTFLoader` and `BufferGeometryUtils` from its examples (MIT).
+- Techniques inspired by the public Stanford Simulator guide; the code, shaders, UI and data of this project are original.
